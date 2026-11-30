@@ -13,7 +13,7 @@
       "utility"
     ],
     "IconUrl": "https://i.imgur.com/uFq8py7.png",
-    "Changelog": "Add VFX effects block option \nAdd Inn door overlay",
+    "Changelog": "Add UI improvements. Now all windows load in the sidebar panel, with an option to open them in a separate window.",
     "DownloadCount": 0,
     "LastUpdate": "1756257632",
     "DownloadLinkInstall": "https://raw.githubusercontent.com/zunetrix/DalamudPlugins/main/downloads/MasterOfPuppets/latest.zip",
@@ -36,7 +36,7 @@
       "bard"
     ],
     "IconUrl": "https://i.imgur.com/rjtwhnY.png",
-    "Changelog": "Add song request page",
+    "Changelog": "Add song request page settings",
     "DownloadCount": 0,
     "LastUpdate": "1743473513",
     "DownloadLinkInstall": "https://raw.githubusercontent.com/zunetrix/DalamudPlugins/main/downloads/MidiBard2/latest.zip",
@@ -59,7 +59,7 @@
       "bard"
     ],
     "IconUrl": "https://i.imgur.com/Am5a7yS.png",
-    "Changelog": "Add song request page",
+    "Changelog": "Add song request page settings",
     "DownloadCount": 0,
     "LastUpdate": "1743473513",
     "DownloadLinkInstall": "https://raw.githubusercontent.com/zunetrix/DalamudPlugins/main/downloads/MidiBard2Alpha/latest.zip",
