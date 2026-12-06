@@ -59,7 +59,8 @@ jobs:
         id: meta
         shell: pwsh
         run: |
-          $meta = ./.dalamud-plugins/scripts/Resolve-ReleaseTag.ps1 -Tag $env:TAG -ConfigPath $env:CONFIG
+          $tags = git ls-remote --tags --refs origin | ForEach-Object { ($_ -split 'refs/tags/')[1] }
+          $meta = ./.dalamud-plugins/scripts/Resolve-ReleaseTag.ps1 -Tag $env:TAG -ConfigPath $env:CONFIG -ExistingTags $tags
           $meta | ConvertTo-Json | Set-Content "$env:RUNNER_TEMP/release-meta.json"
 
           # actions/checkout can turn an annotated tag into a lightweight one: fetch the tag object.
@@ -68,7 +69,8 @@ jobs:
           if ((git cat-file -t "refs/tags/$env:TAG") -eq 'tag') {
             $changelog = ((git tag -l --format='%(contents)' $env:TAG) -join "`n").Trim()
           }
-          Set-Content "$env:RUNNER_TEMP/changelog.md" $changelog
+          ./.dalamud-plugins/scripts/New-ReleaseNotes.ps1 -Repository $env:GITHUB_REPOSITORY -Tag $meta.Tag `
+            -PreviousTag $meta.PreviousTag -Changelog $changelog | Set-Content "$env:RUNNER_TEMP/release-notes.md"
 
           $delimiter = "EOF_$([guid]::NewGuid().ToString('N'))"
           @(
@@ -136,13 +138,8 @@ jobs:
             gh release edit $env:TAG --draft=false
             exit $LASTEXITCODE
           }
-          $arguments = @($env:TAG, $env:ZIP_PATH, '--verify-tag', '--title', "$($meta.Title) $($meta.Version)")
-          if ("$(Get-Content "$env:RUNNER_TEMP/changelog.md" -Raw)".Trim()) {
-            $arguments += @('--notes-file', "$env:RUNNER_TEMP/changelog.md")
-          }
-          else {
-            $arguments += '--generate-notes'
-          }
+          $arguments = @($env:TAG, $env:ZIP_PATH, '--verify-tag', '--title', "$($meta.Title) $($meta.Version)",
+            '--notes-file', "$env:RUNNER_TEMP/release-notes.md")
           if ($meta.Prerelease) { $arguments += '--prerelease' }
           gh release create @arguments
           exit $LASTEXITCODE

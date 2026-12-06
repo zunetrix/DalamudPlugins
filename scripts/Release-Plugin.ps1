@@ -13,7 +13,8 @@ that the new tag starts sees a published release that already has its zip and do
 
 The next version is one revision above the highest of the published AssemblyVersion and the channel's
 existing tags. A -Changelog becomes the annotated tag message, the release notes and the pluginmaster
-Changelog; without one the release notes are generated and the pluginmaster Changelog is kept.
+Changelog; without one the pluginmaster Changelog is kept. The release notes end with a compare link to the
+previous tag of the same channel.
 
 -Local needs a token with contents write on the plugin repository: GITHUB_TOKEN, or a logged-in gh.
 
@@ -157,14 +158,17 @@ $headers = @{
 $api = "https://api.github.com/repos/$repository/releases"
 
 # A draft creates no tag, so the workflow only starts once the release is complete.
+$meta = & (Join-Path $PSScriptRoot 'Resolve-ReleaseTag.ps1') -Tag $tag -ConfigPath (Join-Path $RepoRoot $ConfigPath) `
+    -ExistingTags @(Invoke-Git $RepoRoot @('tag', '-l', 'v*'))
+$notes = & (Join-Path $PSScriptRoot 'New-ReleaseNotes.ps1') -Repository $repository -Tag $tag `
+    -PreviousTag $meta.PreviousTag -Changelog $Changelog
 $release = Invoke-RestMethod -Method Post -Uri $api -Headers $headers -ContentType 'application/json' -Body (@{
-        tag_name               = $tag
-        target_commitish       = $head
-        name                   = "$($channelConfig.title) $Version"
-        body                   = $Changelog.Trim()
-        generate_release_notes = -not $Changelog.Trim()
-        draft                  = $true
-        prerelease             = [bool]$channelConfig.prerelease
+        tag_name         = $tag
+        target_commitish = $head
+        name             = "$($channelConfig.title) $Version"
+        body             = $notes
+        draft            = $true
+        prerelease       = [bool]$channelConfig.prerelease
     } | ConvertTo-Json)
 try {
     $uploadUri = "https://uploads.github.com/repos/$repository/releases/$($release.id)/assets?name=$zipName"

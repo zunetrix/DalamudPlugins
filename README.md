@@ -46,7 +46,8 @@ plugin repository) or a logged-in `gh`. The workflow that the new tag starts see
 ### Changelog
 
 `-Changelog` becomes the annotated tag message, the release notes and the installer changelog. Without it the
-release notes are generated from merged pull requests and the pluginmaster changelog stays as it was.
+pluginmaster changelog stays as it was. The release notes end with a compare link to the previous tag of the same
+channel (Alpha compares with Alpha, Beta with Beta).
 
 ### Setup for a plugin repository
 

@@ -19,7 +19,9 @@ release.json, at the root of the plugin repository:
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$Tag,
-    [Parameter(Mandatory)][string]$ConfigPath
+    [Parameter(Mandatory)][string]$ConfigPath,
+    # Tags of the repository; the highest one of the same channel below Tag becomes PreviousTag.
+    [string[]]$ExistingTags = @()
 )
 
 $ErrorActionPreference = 'Stop'
@@ -36,8 +38,17 @@ if (-not $channel) {
     throw "No channel in $ConfigPath has tagSuffix '$suffix' (tag '$Tag')."
 }
 
+$previousTag = ''
+$sameChannel = '^v(\d+\.\d+\.\d+\.\d+)' + [regex]::Escape($suffix) + '$'
+$previous = $ExistingTags |
+    Where-Object { $_ -match $sameChannel -and [version]$Matches[1] -lt [version]$version } |
+    Sort-Object { [version]($_ -replace '^v' -replace '-.*$') } -Descending |
+    Select-Object -First 1
+if ($previous) { $previousTag = $previous }
+
 [pscustomobject]@{
     Tag           = $Tag
+    PreviousTag   = $previousTag
     Version       = $version
     Channel       = [string]$channel.name
     Configuration = [string]$channel.configuration
