@@ -1,0 +1,91 @@
+[
+  {
+    "Author": "Zune",
+    "Name": "Master Of Puppets",
+    "InternalName": "MasterOfPuppets",
+    "AssemblyVersion": "1.15.0.268",
+    "DalamudApiLevel": 15,
+    "Punchline": "Gremlins Control Center",
+    "Description": "FFXIV plugin that lets you create and send custom actions (similar to in-game macros), either locally or via chat-based broadcast. It supports broadcasting actions to multiple clients locally, or through in-game chat channels such as Party, Linkshell, and Cross-World Linkshell. Use it to trigger custom actions like emotes, minions, mounts, fashion changes, and more.",
+    "ApplicableVersion": "any",
+    "RepoUrl": "https://github.com/zunetrix/MasterOfPuppets",
+    "Tags": [
+      "utility"
+    ],
+    "IconUrl": "https://i.imgur.com/uFq8py7.png",
+    "Changelog": "Add UI improvements. Now all windows load in the sidebar panel, with an option to open them in a separate window.",
+    "DownloadCount": 0,
+    "LastUpdate": "1796575586",
+    "DownloadLinkInstall": "https://github.com/zunetrix/MasterOfPuppets/releases/download/v1.15.0.268/MasterOfPuppets-1.15.0.268.zip",
+    "DownloadLinkUpdate": "https://github.com/zunetrix/MasterOfPuppets/releases/download/v1.15.0.268/MasterOfPuppets-1.15.0.268.zip"
+  },
+  {
+    "Author": "akira0245, Ori, Kalle, Zune",
+    "Name": "MidiBard 2 (BETA)",
+    "InternalName": "ZuneBard",
+    "AssemblyVersion": "1.15.0.176",
+    "DalamudApiLevel": 15,
+    "Punchline": "Bard performance using midi files or keyboard.\nSupported by FFXIV Bards & Bands Community: discord.gg/ff14bard",
+    "Description": "Bard performance using midi files or keyboard.\n- Solo and ensemble mode support\n- Text commands for instrument equip and switch\nSupported by FFXIV Bards & Bands Community: discord.gg/ff14bard",
+    "ApplicableVersion": "any",
+    "RepoUrl": "https://midibard.org",
+    "Tags": [
+      "music",
+      "utility",
+      "midi",
+      "bard"
+    ],
+    "IconUrl": "https://i.imgur.com/rjtwhnY.png",
+    "Changelog": "Add song request page settings",
+    "DownloadCount": 0,
+    "LastUpdate": "1796575564",
+    "DownloadLinkInstall": "https://github.com/zunetrix/MidiBard2/releases/download/v1.15.0.176/ZuneBard-1.15.0.176.zip",
+    "DownloadLinkUpdate": "https://github.com/zunetrix/MidiBard2/releases/download/v1.15.0.176/ZuneBard-1.15.0.176.zip"
+  },
+  {
+    "Author": "akira0245, Ori, Kalle, Zune",
+    "Name": "MidiBard 2 (ALPHA)",
+    "InternalName": "ZuneBardAlpha",
+    "AssemblyVersion": "1.15.0.175",
+    "DalamudApiLevel": 15,
+    "Punchline": "Bard performance using midi files or keyboard.\nSupported by FFXIV Bards & Bands Community: discord.gg/ff14bard",
+    "Description": "Bard performance using midi files or keyboard.\n- Solo and ensemble mode support\n- Text commands for instrument equip and switch\nSupported by FFXIV Bards & Bands Community: discord.gg/ff14bard",
+    "ApplicableVersion": "any",
+    "RepoUrl": "https://midibard.org",
+    "Tags": [
+      "music",
+      "utility",
+      "midi",
+      "bard"
+    ],
+    "IconUrl": "https://i.imgur.com/Am5a7yS.png",
+    "Changelog": "Add song request page settings",
+    "DownloadCount": 0,
+    "LastUpdate": "1796575444",
+    "DownloadLinkInstall": "https://github.com/zunetrix/MidiBard2/releases/download/v1.15.0.175-alpha/ZuneBardAlpha-1.15.0.175.zip",
+    "DownloadLinkUpdate": "https://github.com/zunetrix/MidiBard2/releases/download/v1.15.0.175-alpha/ZuneBardAlpha-1.15.0.175.zip"
+  },
+  {
+    "Author": "Zune, Mangles, Potatoes",
+    "Name": "Game Chest",
+    "InternalName": "GameChest",
+    "AssemblyVersion": "1.15.0.21",
+    "DalamudApiLevel": 15,
+    "Punchline": "Plugin for Final Fantasy XIV that gives Game Masters a suite of roll-based and chat-based mini-games for use in roleplay events",
+    "Description": "The first and second rules of Fight Club are: you do not talk about Fight Club",
+    "ApplicableVersion": "any",
+    "RepoUrl": "https://github.com/zunetrix/GameChest",
+    "Tags": [
+      "roleplay",
+      "chat",
+      "minigame",
+      "roll"
+    ],
+    "IconUrl": "https://i.imgur.com/WECX7n9.png",
+    "Changelog": "",
+    "DownloadCount": 0,
+    "LastUpdate": "1796575574",
+    "DownloadLinkInstall": "https://github.com/zunetrix/GameChest/releases/download/v1.15.0.21/GameChest-1.15.0.21.zip",
+    "DownloadLinkUpdate": "https://github.com/zunetrix/GameChest/releases/download/v1.15.0.21/GameChest-1.15.0.21.zip"
+  }
+]

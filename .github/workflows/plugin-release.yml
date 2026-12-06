@@ -1,0 +1,198 @@
+# Reusable release workflow for the plugins listed in pluginmaster.json.
+#
+# A plugin repository calls it on a pushed tag (v1.2.3.4 or v1.2.3.4-<channel>); its release.json maps
+# the tag to a build configuration and a pluginmaster entry (see scripts/Resolve-ReleaseTag.ps1).
+#   build:   builds with the tag's version, creates the GitHub release with the zip.
+#   publish: points the pluginmaster.json entry at the release asset and pushes it here.
+# A published release that already has its zip (made by Release-Plugin.ps1 -Local) is left alone.
+name: Plugin release
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        description: Release tag
+        type: string
+        required: true
+      config:
+        description: Release config path in the plugin repository
+        type: string
+        default: release.json
+    # Write access to zunetrix/DalamudPlugins, one of the two (callers pass secrets: inherit, so
+    # organization secrets work): an SSH deploy key with write access, or a token with contents write.
+    secrets:
+      PLUGINS_REPO_DEPLOY_KEY:
+        required: false
+      PLUGINS_REPO_TOKEN:
+        required: false
+
+jobs:
+  build:
+    name: Build and release
+    runs-on: windows-latest
+    env:
+      TAG: ${{ inputs.tag }}
+      CONFIG: ${{ inputs.config }}
+      GH_TOKEN: ${{ github.token }}
+    outputs:
+      skip: ${{ steps.existing.outputs.skip }}
+      internal-name: ${{ steps.meta.outputs.internal-name }}
+      version: ${{ steps.meta.outputs.version }}
+      download-url: ${{ steps.meta.outputs.download-url }}
+      changelog: ${{ steps.meta.outputs.changelog }}
+      dalamud-api-level: ${{ steps.build.outputs.dalamud-api-level }}
+    steps:
+      - name: Checkout plugin
+        uses: actions/checkout@v7
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+          submodules: recursive
+
+      - name: Checkout release scripts
+        uses: actions/checkout@v7
+        with:
+          repository: zunetrix/DalamudPlugins
+          path: .dalamud-plugins
+          sparse-checkout: scripts
+
+      - name: Resolve release
+        id: meta
+        shell: pwsh
+        run: |
+          $meta = ./.dalamud-plugins/scripts/Resolve-ReleaseTag.ps1 -Tag $env:TAG -ConfigPath $env:CONFIG
+          $meta | ConvertTo-Json | Set-Content "$env:RUNNER_TEMP/release-meta.json"
+
+          # actions/checkout can turn an annotated tag into a lightweight one: fetch the tag object.
+          git fetch --force origin "refs/tags/${env:TAG}:refs/tags/${env:TAG}"
+          $changelog = ''
+          if ((git cat-file -t "refs/tags/$env:TAG") -eq 'tag') {
+            $changelog = ((git tag -l --format='%(contents)' $env:TAG) -join "`n").Trim()
+          }
+          Set-Content "$env:RUNNER_TEMP/changelog.md" $changelog
+
+          $delimiter = "EOF_$([guid]::NewGuid().ToString('N'))"
+          @(
+            "internal-name=$($meta.InternalName)"
+            "version=$($meta.Version)"
+            "download-url=https://github.com/$env:GITHUB_REPOSITORY/releases/download/$($meta.Tag)/$($meta.ZipName)"
+            "changelog<<$delimiter"
+            $changelog
+            $delimiter
+          ) | Add-Content $env:GITHUB_OUTPUT
+          Write-Host "$($meta.Title) $($meta.Version) ($($meta.Configuration))"
+
+      - name: Check existing release
+        id: existing
+        shell: pwsh
+        run: |
+          $meta = Get-Content "$env:RUNNER_TEMP/release-meta.json" | ConvertFrom-Json
+          $skip = $false
+          $json = gh release view $env:TAG --json isDraft,assets 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            $release = $json | ConvertFrom-Json
+            $skip = -not $release.isDraft -and (@($release.assets.name) -contains $meta.ZipName)
+          }
+          if ($skip) { Write-Host "Release $env:TAG already has $($meta.ZipName): nothing to do." }
+          "skip=$($skip.ToString().ToLower())" | Add-Content $env:GITHUB_OUTPUT
+          exit 0
+
+      - name: Setup .NET
+        if: steps.existing.outputs.skip != 'true'
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Download Dalamud
+        if: steps.existing.outputs.skip != 'true'
+        shell: pwsh
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP 'dalamud'
+          Invoke-WebRequest https://goatcorp.github.io/dalamud-distrib/latest.zip -OutFile "$env:RUNNER_TEMP/dalamud.zip"
+          Expand-Archive "$env:RUNNER_TEMP/dalamud.zip" -DestinationPath $dir -Force
+          "DALAMUD_LIB=$dir" | Add-Content $env:GITHUB_ENV
+
+      - name: Build
+        id: build
+        if: steps.existing.outputs.skip != 'true'
+        shell: pwsh
+        run: |
+          $meta = Get-Content "$env:RUNNER_TEMP/release-meta.json" | ConvertFrom-Json
+          $build = ./.dalamud-plugins/scripts/Build-Plugin.ps1 -RepoRoot . -Project $meta.Project `
+            -Configuration $meta.Configuration -InternalName $meta.InternalName -Version $meta.Version `
+            -OutDir "$env:RUNNER_TEMP/dist" -DalamudLibPath $env:DALAMUD_LIB
+          "ZIP_PATH=$($build.ZipPath)" | Add-Content $env:GITHUB_ENV
+          "dalamud-api-level=$($build.DalamudApiLevel)" | Add-Content $env:GITHUB_OUTPUT
+
+      - name: Create GitHub release
+        if: steps.existing.outputs.skip != 'true'
+        shell: pwsh
+        run: |
+          $meta = Get-Content "$env:RUNNER_TEMP/release-meta.json" | ConvertFrom-Json
+          gh release view $env:TAG --json id 2>$null | Out-Null
+          if ($LASTEXITCODE -eq 0) {
+            # A draft, or a release without the zip: complete it.
+            gh release upload $env:TAG $env:ZIP_PATH --clobber
+            if ($LASTEXITCODE -ne 0) { exit 1 }
+            gh release edit $env:TAG --draft=false
+            exit $LASTEXITCODE
+          }
+          $arguments = @($env:TAG, $env:ZIP_PATH, '--verify-tag', '--title', "$($meta.Title) $($meta.Version)")
+          if ("$(Get-Content "$env:RUNNER_TEMP/changelog.md" -Raw)".Trim()) {
+            $arguments += @('--notes-file', "$env:RUNNER_TEMP/changelog.md")
+          }
+          else {
+            $arguments += '--generate-notes'
+          }
+          if ($meta.Prerelease) { $arguments += '--prerelease' }
+          gh release create @arguments
+          exit $LASTEXITCODE
+
+  publish:
+    name: Update pluginmaster
+    needs: build
+    if: needs.build.outputs.skip != 'true'
+    runs-on: ubuntu-latest
+    env:
+      INTERNAL_NAME: ${{ needs.build.outputs.internal-name }}
+      VERSION: ${{ needs.build.outputs.version }}
+      DOWNLOAD_URL: ${{ needs.build.outputs.download-url }}
+      CHANGELOG: ${{ needs.build.outputs.changelog }}
+      DALAMUD_API_LEVEL: ${{ needs.build.outputs.dalamud-api-level }}
+    steps:
+      - name: Check credentials
+        env:
+          HAS_KEY: ${{ secrets.PLUGINS_REPO_DEPLOY_KEY != '' }}
+          HAS_TOKEN: ${{ secrets.PLUGINS_REPO_TOKEN != '' }}
+        run: |
+          if [ "$HAS_KEY" != true ] && [ "$HAS_TOKEN" != true ]; then
+            echo "::error::Set the PLUGINS_REPO_DEPLOY_KEY or PLUGINS_REPO_TOKEN secret (write access to zunetrix/DalamudPlugins)."
+            exit 1
+          fi
+
+      - name: Checkout DalamudPlugins
+        uses: actions/checkout@v7
+        with:
+          repository: zunetrix/DalamudPlugins
+          ref: main
+          ssh-key: ${{ secrets.PLUGINS_REPO_DEPLOY_KEY }}
+          token: ${{ secrets.PLUGINS_REPO_TOKEN || github.token }}
+          sparse-checkout: scripts
+
+      - name: Update pluginmaster.json and push
+        shell: pwsh
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          # Another plugin can publish at the same time: on a rejected push, redo the edit on the new main.
+          foreach ($attempt in 1..5) {
+            git fetch --quiet origin main
+            git reset --quiet --hard origin/main
+            ./scripts/Update-PluginMaster.ps1 -InternalName $env:INTERNAL_NAME -Version $env:VERSION `
+              -DownloadUrl $env:DOWNLOAD_URL -Changelog $env:CHANGELOG -DalamudApiLevel ([int]$env:DALAMUD_API_LEVEL)
+            git add pluginmaster.json
+            git commit --quiet -m "Publish $env:INTERNAL_NAME $env:VERSION"
+            git push --quiet origin HEAD:main
+            if ($LASTEXITCODE -eq 0) { exit 0 }
+            Start-Sleep -Seconds (5 * $attempt)
+          }
+          throw 'Could not push pluginmaster.json.'
