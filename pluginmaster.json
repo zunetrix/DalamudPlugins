@@ -23,7 +23,7 @@
     "Author": "akira0245, Ori, Kalle, Zune",
     "Name": "MidiBard 2 (BETA)",
     "InternalName": "ZuneBard",
-    "AssemblyVersion": "1.15.0.179",
+    "AssemblyVersion": "1.15.0.180",
     "DalamudApiLevel": 15,
     "Punchline": "Bard performance using midi files or keyboard.\nSupported by FFXIV Bards & Bands Community: discord.gg/ff14bard",
     "Description": "Bard performance using midi files or keyboard.\n- Solo and ensemble mode support\n- Text commands for instrument equip and switch\nSupported by FFXIV Bards & Bands Community: discord.gg/ff14bard",
@@ -36,11 +36,11 @@
       "bard"
     ],
     "IconUrl": "https://i.imgur.com/rjtwhnY.png",
-    "Changelog": "Edit Song: one window for collection and playlists, new layout, resync from file. Game settings per character. /mb alias, /midibard show and hide. Windows refresh by themselves on library changes.",
+    "Changelog": "Song Requests window (queue, play, load, reorder, settings). Tunnel: pick the executable, stop a tunnel started outside the plugin, presets fill the full path when the game cannot find it.",
     "DownloadCount": 0,
-    "LastUpdate": "1796676044",
-    "DownloadLinkInstall": "https://github.com/zunetrix/MidiBard2/releases/download/v1.15.0.179/ZuneBard-1.15.0.179.zip",
-    "DownloadLinkUpdate": "https://github.com/zunetrix/MidiBard2/releases/download/v1.15.0.179/ZuneBard-1.15.0.179.zip"
+    "LastUpdate": "1796686800",
+    "DownloadLinkInstall": "https://github.com/zunetrix/MidiBard2/releases/download/v1.15.0.180/ZuneBard-1.15.0.180.zip",
+    "DownloadLinkUpdate": "https://github.com/zunetrix/MidiBard2/releases/download/v1.15.0.180/ZuneBard-1.15.0.180.zip"
   },
   {
     "Author": "akira0245, Ori, Kalle, Zune",
