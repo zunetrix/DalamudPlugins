@@ -3,7 +3,7 @@
     "Author": "Zune",
     "Name": "Master Of Puppets",
     "InternalName": "MasterOfPuppets",
-    "AssemblyVersion": "1.15.0.274",
+    "AssemblyVersion": "1.15.0.275",
     "DalamudApiLevel": 15,
     "Punchline": "Gremlins Control Center",
     "Description": "FFXIV plugin that lets you create and send custom actions (similar to in-game macros), either locally or via chat-based broadcast. It supports broadcasting actions to multiple clients locally, or through in-game chat channels such as Party, Linkshell, and Cross-World Linkshell. Use it to trigger custom actions like emotes, minions, mounts, fashion changes, and more.",
@@ -13,11 +13,11 @@
       "utility"
     ],
     "IconUrl": "https://i.imgur.com/uFq8py7.png",
-    "Changelog": "Character groups: one table of every character to check the members and order them, with a Members first toggle and a check-all header. Multi-select combos show the first item and +N.",
+    "Changelog": "Sidebar navigation restyle (soft selection, animated accent bar, grouped Settings tabs); searchable theme selector; built-in themes show their colors (read-only)",
     "DownloadCount": 0,
-    "LastUpdate": "1796744691",
-    "DownloadLinkInstall": "https://github.com/zunetrix/MasterOfPuppets/releases/download/v1.15.0.274/MasterOfPuppets-1.15.0.274.zip",
-    "DownloadLinkUpdate": "https://github.com/zunetrix/MasterOfPuppets/releases/download/v1.15.0.274/MasterOfPuppets-1.15.0.274.zip"
+    "LastUpdate": "1796749220",
+    "DownloadLinkInstall": "https://github.com/zunetrix/MasterOfPuppets/releases/download/v1.15.0.275/MasterOfPuppets-1.15.0.275.zip",
+    "DownloadLinkUpdate": "https://github.com/zunetrix/MasterOfPuppets/releases/download/v1.15.0.275/MasterOfPuppets-1.15.0.275.zip"
   },
   {
     "Author": "akira0245, Ori, Kalle, Zune",
