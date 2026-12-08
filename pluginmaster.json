@@ -3,7 +3,7 @@
     "Author": "Zune",
     "Name": "Master Of Puppets",
     "InternalName": "MasterOfPuppets",
-    "AssemblyVersion": "1.15.0.273",
+    "AssemblyVersion": "1.15.0.274",
     "DalamudApiLevel": 15,
     "Punchline": "Gremlins Control Center",
     "Description": "FFXIV plugin that lets you create and send custom actions (similar to in-game macros), either locally or via chat-based broadcast. It supports broadcasting actions to multiple clients locally, or through in-game chat channels such as Party, Linkshell, and Cross-World Linkshell. Use it to trigger custom actions like emotes, minions, mounts, fashion changes, and more.",
@@ -13,11 +13,11 @@
       "utility"
     ],
     "IconUrl": "https://i.imgur.com/uFq8py7.png",
-    "Changelog": "- Macro editor: commands, selected command and details in three zones; the sidebars resize and collapse\n- Command assignments: collapsible section, multi-select combos for characters and groups, or a checklist\n- Macro tags: multi-select combo\n- Macro list: search in actions, tag filter, display-only A-Z sort, rename/clone reveal the macro\n- Import with preview, backups you can restore, batch edit with live preview, unsaved-changes guard in the editor\n- Macro queue window: status, elapsed time, loop pass and wait progress; broadcast actions run in their own queue\n- Characters: add the targeted player; All row to toggle a whole column",
+    "Changelog": "Character groups: one table of every character to check the members and order them, with a Members first toggle and a check-all header. Multi-select combos show the first item and +N.",
     "DownloadCount": 0,
-    "LastUpdate": "1796739728",
-    "DownloadLinkInstall": "https://github.com/zunetrix/MasterOfPuppets/releases/download/v1.15.0.273/MasterOfPuppets-1.15.0.273.zip",
-    "DownloadLinkUpdate": "https://github.com/zunetrix/MasterOfPuppets/releases/download/v1.15.0.273/MasterOfPuppets-1.15.0.273.zip"
+    "LastUpdate": "1796744691",
+    "DownloadLinkInstall": "https://github.com/zunetrix/MasterOfPuppets/releases/download/v1.15.0.274/MasterOfPuppets-1.15.0.274.zip",
+    "DownloadLinkUpdate": "https://github.com/zunetrix/MasterOfPuppets/releases/download/v1.15.0.274/MasterOfPuppets-1.15.0.274.zip"
   },
   {
     "Author": "akira0245, Ori, Kalle, Zune",
