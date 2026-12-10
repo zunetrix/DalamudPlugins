@@ -46,7 +46,7 @@
     "Author": "akira0245, Ori, Kalle, Zune",
     "Name": "MidiBard 2 (ALPHA)",
     "InternalName": "ZuneBardAlpha",
-    "AssemblyVersion": "1.15.0.186",
+    "AssemblyVersion": "1.15.0.187",
     "DalamudApiLevel": 15,
     "Punchline": "Bard performance using midi files or keyboard.\nSupported by FFXIV Bards & Bands Community: discord.gg/ff14bard",
     "Description": "Bard performance using midi files or keyboard.\n- Solo and ensemble mode support\n- Text commands for instrument equip and switch\nSupported by FFXIV Bards & Bands Community: discord.gg/ff14bard",
@@ -59,11 +59,11 @@
       "bard"
     ],
     "IconUrl": "https://i.imgur.com/Am5a7yS.png",
-    "Changelog": "Post song to chat: {Requester} token for song requests; optional template parts in [[ ]] (e.g. [[{Artist} - ]]{SongName}); every ensemble song is posted, not only the first.",
+    "Changelog": "Ensemble track list: searchable performer combo. Track lists: Check all / Uncheck all in the track's right-click menu; track tooltip as a table (notes, range, duration, programs). Instruments from track names match whole words; +12 and names like Violin 1-2 no longer transpose.",
     "DownloadCount": 0,
-    "LastUpdate": "1796763350",
-    "DownloadLinkInstall": "https://github.com/zunetrix/MidiBard2/releases/download/v1.15.0.186-alpha/ZuneBardAlpha-1.15.0.186.zip",
-    "DownloadLinkUpdate": "https://github.com/zunetrix/MidiBard2/releases/download/v1.15.0.186-alpha/ZuneBardAlpha-1.15.0.186.zip"
+    "LastUpdate": "1796863594",
+    "DownloadLinkInstall": "https://github.com/zunetrix/MidiBard2/releases/download/v1.15.0.187-alpha/ZuneBardAlpha-1.15.0.187.zip",
+    "DownloadLinkUpdate": "https://github.com/zunetrix/MidiBard2/releases/download/v1.15.0.187-alpha/ZuneBardAlpha-1.15.0.187.zip"
   },
   {
     "Author": "Zune, Mangles, Potatoes",
