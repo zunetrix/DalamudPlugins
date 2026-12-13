@@ -3,7 +3,7 @@
     "Author": "Zune",
     "Name": "Master Of Puppets",
     "InternalName": "MasterOfPuppets",
-    "AssemblyVersion": "1.15.0.283",
+    "AssemblyVersion": "1.15.0.284",
     "DalamudApiLevel": 15,
     "Punchline": "Gremlins Control Center",
     "Description": "FFXIV plugin that lets you create and send custom actions (similar to in-game macros), either locally or via chat-based broadcast. It supports broadcasting actions to multiple clients locally, or through in-game chat channels such as Party, Linkshell, and Cross-World Linkshell. Use it to trigger custom actions like emotes, minions, mounts, fashion changes, and more.",
@@ -13,11 +13,11 @@
       "utility"
     ],
     "IconUrl": "https://i.imgur.com/uFq8py7.png",
-    "Changelog": "Bars: clicking a button inside nested submenus closes every submenu level, up to the bar (or a submenu set to stay open).",
+    "Changelog": "Teleport: Lifestream data center travel shows every data center again, one tab per region you can travel to from your home world (JP: JP and OCE; NA/EU: NA, EU and OCE). The page's groups are now cards.",
     "DownloadCount": 0,
-    "LastUpdate": "1797181159",
-    "DownloadLinkInstall": "https://github.com/zunetrix/MasterOfPuppets/releases/download/v1.15.0.283/MasterOfPuppets-1.15.0.283.zip",
-    "DownloadLinkUpdate": "https://github.com/zunetrix/MasterOfPuppets/releases/download/v1.15.0.283/MasterOfPuppets-1.15.0.283.zip"
+    "LastUpdate": "1797187338",
+    "DownloadLinkInstall": "https://github.com/zunetrix/MasterOfPuppets/releases/download/v1.15.0.284/MasterOfPuppets-1.15.0.284.zip",
+    "DownloadLinkUpdate": "https://github.com/zunetrix/MasterOfPuppets/releases/download/v1.15.0.284/MasterOfPuppets-1.15.0.284.zip"
   },
   {
     "Author": "akira0245, Ori, Kalle, Zune",
