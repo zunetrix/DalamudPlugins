@@ -46,7 +46,7 @@
     "Author": "akira0245, Ori, Kalle, Zune",
     "Name": "MidiBard 2 (ALPHA)",
     "InternalName": "ZuneBardAlpha",
-    "AssemblyVersion": "1.15.0.194",
+    "AssemblyVersion": "1.15.0.195",
     "DalamudApiLevel": 15,
     "Punchline": "Bard performance using midi files or keyboard.\nSupported by FFXIV Bards & Bands Community: discord.gg/ff14bard",
     "Description": "Bard performance using midi files or keyboard.\n- Solo and ensemble mode support\n- Text commands for instrument equip and switch\nSupported by FFXIV Bards & Bands Community: discord.gg/ff14bard",
@@ -59,11 +59,11 @@
       "bard"
     ],
     "IconUrl": "https://i.imgur.com/Am5a7yS.png",
-    "Changelog": "New commands: /midibard remote [on|off|toggle] and /midibard tunnel [on|off|toggle] turn the remote control server and the tunnel on or off (macro friendly).",
+    "Changelog": "Fix: temp playlist stays in sync with the leader after clearing it",
     "DownloadCount": 0,
-    "LastUpdate": "1797364308",
-    "DownloadLinkInstall": "https://github.com/zunetrix/MidiBard2/releases/download/v1.15.0.194-alpha/ZuneBardAlpha-1.15.0.194.zip",
-    "DownloadLinkUpdate": "https://github.com/zunetrix/MidiBard2/releases/download/v1.15.0.194-alpha/ZuneBardAlpha-1.15.0.194.zip"
+    "LastUpdate": "1797387843",
+    "DownloadLinkInstall": "https://github.com/zunetrix/MidiBard2/releases/download/v1.15.0.195-alpha/ZuneBardAlpha-1.15.0.195.zip",
+    "DownloadLinkUpdate": "https://github.com/zunetrix/MidiBard2/releases/download/v1.15.0.195-alpha/ZuneBardAlpha-1.15.0.195.zip"
   },
   {
     "Author": "Zune, Mangles, Potatoes",
